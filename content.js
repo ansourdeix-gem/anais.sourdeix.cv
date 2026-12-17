@@ -21,7 +21,7 @@ const TEXT = {
     "home.proKicker": "Côté études & pro",
     "home.proTitle": "Le commerce, l’international <em>et le terrain</em>",
     "home.proText": "En Master 1 à l’IAE Clermont Auvergne, j’allie une formation en direction commerciale et international business à des expériences concrètes en accueil, relation client, communication et événementiel.",
-    "home.exploreKicker": "Explorer", "home.exploreTitle": "Mon parcours, <em>pas à pas</em>",
+    "home.exploreKicker": "Explorer", "home.exploreTitle": "Mon parcours <em>en 4 étapes</em>",
     "academic.title": "Parcours <em>académique</em>",
     "academic.intro": "Une formation en gestion et en commerce tournée vers l’international.<span class=\"sub-line\">IAE Clermont Auvergne — University of Oklahoma</span>",
     "academic.langTitle": "Langues",
@@ -56,7 +56,7 @@ const TEXT = {
     "home.proKicker": "Studies & work",
     "home.proTitle": "Business, international <em>and hands-on</em>",
     "home.proText": "A first-year Master’s student at IAE Clermont Auvergne, I combine studies in sales management and international business with hands-on experience in front-desk work, customer relations, communication and events.",
-    "home.exploreKicker": "Explore", "home.exploreTitle": "My journey, <em>step by step</em>",
+    "home.exploreKicker": "Explore", "home.exploreTitle": "My journey <em>in 4 steps</em>",
     "academic.title": "Academic <em>background</em>",
     "academic.intro": "Business and management studies with an international focus.<span class=\"sub-line\">IAE Clermont Auvergne — University of Oklahoma</span>",
     "academic.langTitle": "Languages",
@@ -91,7 +91,7 @@ const TEXT = {
     "home.proKicker": "Estudios y experiencia",
     "home.proTitle": "Comercio, internacional <em>y terreno</em>",
     "home.proText": "Estudiante de primer año de Máster en el IAE Clermont Auvergne, combino una formación en dirección comercial y negocios internacionales con experiencias concretas en atención al público, relación con el cliente, comunicación y eventos.",
-    "home.exploreKicker": "Explorar", "home.exploreTitle": "Mi trayectoria, <em>paso a paso</em>",
+    "home.exploreKicker": "Explorar", "home.exploreTitle": "Mi trayectoria <em>en 4 etapas</em>",
     "academic.title": "Formación <em>académica</em>",
     "academic.intro": "Una formación en gestión y comercio con orientación internacional.<span class=\"sub-line\">IAE Clermont Auvergne — University of Oklahoma</span>",
     "academic.langTitle": "Idiomas",
@@ -172,6 +172,7 @@ const SECTIONS = {
     {
       date: { fr: "Janv. – mai 2025", en: "Jan. – May 2025", es: "Ene. – mayo 2025" },
       org: "University of Oklahoma — Price College of Business",
+      logos: [{ src: "logos/oklahoma.svg", h: 54 }],
       title: { fr: "Semestre universitaire aux États-Unis", en: "Study semester in the United States", es: "Semestre universitario en Estados Unidos" },
       text: { fr: "Immersion complète sur un campus américain à Norman (Oklahoma) : cours en anglais, vie de campus et ouverture internationale.", en: "Full immersion on an American campus in Norman, Oklahoma: classes in English, campus life and an international outlook.", es: "Inmersión total en un campus estadounidense en Norman (Oklahoma): clases en inglés, vida universitaria y apertura internacional." },
       highlight: true, scatter: true,
@@ -186,7 +187,8 @@ const SECTIONS = {
     },
     {
       date: { fr: "2023", en: "2023", es: "2023" },
-      org: "Lycée Godefroy de Bouillon",
+      org: "Lycée Godefroy de Bouillon — Ensemble La Salle",
+      logos: [{ src: "logos/lasalle-blanc.png", h: 52, dark: true }],
       title: { fr: "Baccalauréat général, section européenne anglais", en: "French Baccalaureate, European English section", es: "Bachillerato general, sección europea de inglés" },
       text: { fr: "Obtenu avec la mention Très Bien.", en: "Awarded with highest honours (mention Très Bien).", es: "Obtenido con la mención Sobresaliente (Très Bien)." }
     }
@@ -230,7 +232,7 @@ const SECTIONS = {
       org: "Basket",
       title: { fr: "Joueuse de basketball", en: "Basketball player", es: "Jugadora de baloncesto" },
       text: { fr: "Plus de dix ans de pratique en club : esprit d’équipe, engagement et persévérance.", en: "Over ten years of club basketball: team spirit, commitment and perseverance.", es: "Más de diez años de práctica en club: espíritu de equipo, compromiso y perseverancia." },
-      media: [["joueuse-1.jpg", "l"]]
+      media: [["basket-salle.jpg", "p"], ["joueuse-1.jpg", "l"]]
     }
   ],
 

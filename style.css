@@ -7,6 +7,7 @@
   --muted: #6E675E;
   --accent: #7B1E2E;
   --accent-light: #D98A94;
+  --accent-on-dark: #A3283C;
   --line: rgba(20, 19, 18, .14);
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
@@ -167,7 +168,7 @@ main.fade { animation: fadeIn .6s var(--ease-out); }
 .interest:hover { transform: translateY(-8px) rotate(-1deg); background: var(--ink); color: var(--cream); }
 .interest .ic { width: 34px; height: 34px; color: var(--accent); display: inline-block; transition: transform .8s var(--ease-out), color .5s; }
 .interest .ic svg { width: 100%; height: 100%; }
-.interest:hover .ic { color: var(--accent-light); }
+.interest:hover .ic { color: var(--accent-on-dark); }
 .interest:hover .ic { transform: rotate(-12deg) scale(1.15); }
 .interest h3 { font-size: 1.7rem; margin: .6rem 0 .3rem; }
 .interest p { font-size: .92rem; opacity: .8; }
@@ -348,21 +349,13 @@ main.fade { animation: fadeIn .6s var(--ease-out); }
 
 /* ===================== Version 2 ===================== */
 /* Bordeaux plus clair sur les fonds noirs, pour rester lisible */
-.pro-brief em, .site-footer em, .seeking em, .page-banner em, #curtain em { color: var(--accent-light); }
-.loader-name span:last-child { color: var(--accent-light); }
-.pro-brief::after { color: var(--accent-light); }
+.pro-brief em, .site-footer em, .seeking em, #curtain em { color: var(--accent-on-dark); }
+.loader-name span:last-child { color: var(--accent-on-dark); }
+.pro-brief::after { color: var(--accent-on-dark); }
 .chips span:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
 /* Deuxième ligne sous l'intro académique */
 .sub-line { display: block; margin-top: .8rem; font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
-
-/* Bandeau photo (page associative) */
-.page-banner { position: relative; background: var(--bg) center 60% / cover no-repeat; color: var(--cream); overflow: hidden; }
-.page-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,19,18,.55), rgba(20,19,18,.78)); }
-.page-banner .page-head { position: relative; padding-bottom: 5rem; }
-.page-banner .lead { color: rgba(244, 238, 228, .85); }
-.page-banner .page-num { color: var(--accent-light); }
-.page-banner + .container .timeline { margin-top: 3rem; }
 
 /* Logos des structures */
 .tl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
@@ -410,16 +403,76 @@ main.fade { animation: fadeIn .6s var(--ease-out); }
   .project .pola.p { width: 44%; }
 }
 
-/* En-tête lisible au-dessus du bandeau photo */
-body[data-view="associatif"]:not(.menu-open) .site-header:not(.scrolled) { color: var(--cream); }
-body[data-view="associatif"] .site-header:not(.scrolled) .main-nav a::after { background: var(--cream); }
-body[data-view="associatif"] .site-header:not(.scrolled) .lang-switch { border-color: rgba(244, 238, 228, .35); }
-body[data-view="associatif"] .site-header:not(.scrolled) .lang-switch button.active { background: var(--cream); color: var(--ink); }
-body[data-view="associatif"] .site-header:not(.scrolled) .burger span { background: var(--cream); }
-
 /* Disposition "éparpillée" (Oklahoma) */
 .pola-wrap.scatter { padding: 1.5rem 0 3rem; }
 .pola-wrap.scatter .pola.p { width: min(250px, 38%); }
 .pola-wrap.scatter .pola:nth-child(1) { --r: -7deg !important; --y: 26px !important; margin-right: -34px; z-index: 1; }
 .pola-wrap.scatter .pola:nth-child(2) { --r: 3deg !important; --y: -8px !important; z-index: 2; }
 .pola-wrap.scatter .pola:nth-child(3) { --r: 9deg !important; --y: 34px !important; margin-left: -34px; z-index: 1; }
+
+/* ===================== Version 3 ===================== */
+/* Mots en bordeaux : un peu plus épais partout */
+em { font-weight: 600; }
+.tl-org, .sub-line, .project .tag, .pola figcaption, .contact-item:hover { font-weight: 500; }
+.page-num, .explore-card .num, .reason::before { font-weight: 700; }
+.lang-item h3 em, h2 em, h1 em { font-weight: 600; }
+
+/* Projets : texte puis photos sur toute la largeur (plus de vide sous les images) */
+.projects { grid-template-columns: 1fr; }
+.project .pola-wrap { justify-content: flex-start; gap: 1.2rem 1.4rem; padding: .4rem .2rem .8rem; }
+.project .pola.p { width: min(175px, 44%); }
+.project .pola.l { width: min(290px, 92%); }
+
+/* Logos un peu plus présents */
+.tl-logos img.dark { padding: 6px 10px; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 960px) {
+  .page-head { padding: 7.5rem 0 2.5rem; }
+  .tl-item { margin-bottom: 2.6rem; }
+  .tl-card h3 { font-size: 1.55rem; }
+  .tl-logos img { max-width: 120px; }
+  .pola-wrap { gap: 1rem .8rem; }
+  .pola-wrap.scatter .pola.p { width: 40%; }
+  .pola-wrap.scatter .pola:nth-child(1) { margin-right: -18px; }
+  .pola-wrap.scatter .pola:nth-child(3) { margin-left: -18px; }
+  .project { padding: 1.2rem; }
+  .project .pola-wrap { justify-content: center; }
+  .pola-strip .pola.p { width: 140px; }
+  .pola-strip .pola.l { width: 240px; }
+  .about-grid { padding: 5rem 0 3rem; }
+  .explore { padding: 5rem 0 3rem; }
+  .explore-card { min-height: 200px; }
+  .stats { margin-bottom: 3.5rem; }
+  .seeking { margin: 3.5rem 0 1rem; }
+  .site-footer { padding: 5rem 0 2.5rem; }
+  .next-link { padding: 3.5rem 0 4rem; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .hero { padding: 6rem 6vw 3rem; gap: 2rem; }
+  .hero-title { font-size: clamp(3.4rem, 17vw, 5rem); margin-bottom: 1.4rem; }
+  .btn { padding: .9rem 1.4rem; font-size: .76rem; }
+  .page-title { font-size: clamp(2.7rem, 13vw, 4rem); }
+  .tl-card { padding: 1.3rem; border-radius: 18px; }
+  .pola { padding: 6px 6px 26px; }
+  .pola figcaption { bottom: 6px; font-size: .55rem; }
+  .stat { padding: 1.6rem 1rem; }
+  .stat .n { font-size: 2.6rem; }
+  .footer-title { font-size: clamp(2.6rem, 13vw, 3.6rem); margin-bottom: 2rem; }
+  .contact-item { padding: 1.2rem 0; }
+  .lang-switch { margin-right: .8rem; }
+  .monogram { font-size: 1.5rem; }
+}
+
+/* Empêche la pellicule défilante d'élargir la page (téléphone) */
+.tl-item > *, .projects > .project, .tl-card { min-width: 0; }
+.pola-strip { max-width: 100%; }
+/* Sélecteur de langue lisible quand le menu mobile est ouvert */
+body.menu-open .lang-switch { border-color: rgba(244, 238, 228, .35); }
+body.menu-open .lang-switch button { color: var(--cream); }
+body.menu-open .lang-switch button.active { background: var(--cream); color: var(--ink); }
+/* Projets : photos centrées verticalement, vidéos verticales un peu plus étroites */
+.project .pola-wrap { align-items: center; }
+.project .pola.is-video.p { width: min(150px, 40%); }
+.project .pola.p:not(.is-video) { width: min(200px, 46%); }
