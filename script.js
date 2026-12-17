@@ -34,21 +34,31 @@
     $$(".split", scope).forEach((el) => { el.classList.remove("go"); void el.offsetWidth; el.classList.add("go"); });
   }
 
-  /* ---------- Photos : affiche l'image si le fichier existe, sinon "Photo à venir" ---------- */
-  const photoCache = {};
-  const ph = (name, label = "") => `<div class="ph" data-src="images/${name}.jpg" data-soon="${t("ui.photoSoon")}" aria-label="${label}"></div>`;
-  function loadPhotos() {
-    $$(".ph[data-src]").forEach((el) => {
-      const src = el.dataset.src;
-      const apply = () => { el.style.backgroundImage = `url("${src}")`; el.classList.add("loaded"); };
-      if (photoCache[src] === true) return apply();
-      if (photoCache[src] === false) return;
-      const img = new Image();
-      img.onload = () => { photoCache[src] = true; apply(); };
-      img.onerror = () => { photoCache[src] = false; };
-      img.src = src;
-    });
+  /* ---------- Photos & vidéos façon polaroid ---------- */
+  let polaIndex = 0;
+  function pola(file, orient) {
+    const k = polaIndex++, r = (((k * 47) % 9) - 4) * 0.9, y = ((k * 31) % 4) * 8;
+    const style = `--r:${r.toFixed(1)}deg;--y:${y}px;--k:${k % 6}`;
+    const src = `images/${file}`;
+    if (file.endsWith(".mp4")) {
+      return `<figure class="pola ${orient} is-video" style="${style}" data-video="${src}">
+        <video src="${src}" muted loop playsinline preload="metadata"></video>
+        <figcaption>▶ ${t("ui.video")}</figcaption></figure>`;
+    }
+    return `<figure class="pola ${orient}" style="${style}" data-img="${src}"><img src="${src}" alt="" loading="lazy"></figure>`;
   }
+  function polaGroup(media, strip, scatter) {
+    if (!media || !media.length) return "";
+    const inner = media.map(([f, o]) => pola(f, o)).join("");
+    return strip
+      ? `<div class="pola-strip">${inner}</div><p class="swipe-hint">${t("ui.swipe")}</p>`
+      : `<div class="pola-wrap ${scatter ? "scatter" : ""}">${inner}</div>`;
+  }
+  // Les vidéos ne tournent que lorsqu'elles sont visibles à l'écran
+  const vio = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.3 });
 
   /* ---------- Construction du contenu dans la langue choisie ---------- */
   function render() {
@@ -65,7 +75,7 @@
 
     $("#interests").innerHTML = INTERESTS.map((it, i) => {
       const [h, p] = pick(it);
-      return `<div class="interest reveal" style="--d:${i * 0.1}s"><span class="ic">${it.icon}</span><h3>${h}</h3><p>${p}</p></div>`;
+      return `<div class="interest reveal" style="--d:${i * 0.1}s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[it.icon]}</svg></span><h3>${h}</h3><p>${p}</p></div>`;
     }).join("");
 
     $("#chips").innerHTML = pick(CHIPS).map((c) => `<span>${c}</span>`).join("");
@@ -76,22 +86,23 @@
         <span class="num">${e.num}</span><div><h3>${h}</h3><p>${p}</p></div><span class="arrow">→</span></a>`;
     }).join("");
 
+    polaIndex = 0;
     $$(".timeline").forEach((tl) => {
       tl.innerHTML = SECTIONS[tl.dataset.section].map((item) => {
         const title = pick(item.title);
+        const logos = item.logos ? `<div class="tl-logos">${item.logos.map((l) => `<img src="images/${l.src}" alt="" class="${l.dark ? "dark" : ""}" style="height:${l.h}px">`).join("")}</div>` : "";
         const projects = item.projects ? `<div class="projects">${item.projects.map((p) => {
           const [h, d] = pick(p);
-          return `<div class="project"><span class="tag">✦ ${t("ui.project")}</span><h4>${h}</h4><p>${d}</p>${ph(p.photo, h)}</div>`;
+          return `<div class="project ${p.wide ? "wide" : ""}"><span class="tag">✦ ${t("ui.project")}</span><h4>${h}</h4><p>${d}</p>${polaGroup(p.media, p.strip)}</div>`;
         }).join("")}</div>` : "";
-        const n = Math.min(item.photos.length, 3);
-        const gallery = n ? `<div class="gallery n${n}">${item.photos.slice(0, 3).map((f) => ph(f, title)).join("")}</div>` : "";
         return `<article class="tl-item reveal ${item.highlight ? "highlight" : ""}">
           <span class="tl-dot"></span>
           <div class="tl-date">${pick(item.date)}</div>
-          <div class="tl-card"><p class="tl-org">${item.org}</p><h3>${title}</h3><p>${pick(item.text)}</p>${projects}${gallery}</div>
+          <div class="tl-card"><div class="tl-head"><p class="tl-org">${item.org}</p>${logos}</div><h3>${title}</h3><p>${pick(item.text)}</p>${polaGroup(item.media, false, item.scatter)}${projects}</div>
         </article>`;
       }).join("");
     });
+    $$(".pola video").forEach((v) => vio.observe(v));
 
     $("#lang-grid").innerHTML = pick(LANGUAGES).map(([n, d, w]) => `<div class="lang-item"><h3>${n}</h3><p>${d}</p><div class="bar"><i style="--w:${w / 100}"></i></div></div>`).join("");
     $("#skills").innerHTML = pick(SKILLS).map(([h, list]) => `<div><h3>${h}</h3><ul>${list.map((s) => `<li>${s}</li>`).join("")}</ul></div>`).join("");
@@ -100,7 +111,6 @@
     $("#reasons").innerHTML = pick(REASONS).map(([h, p]) => `<div class="reason reveal"><h3>${h}</h3><p>${p}</p></div>`).join("");
 
     updateNext();
-    loadPhotos();
     observe();
     bindCards();
   }
@@ -128,6 +138,7 @@
   /* ---------- Onglets ---------- */
   function activate(view) {
     current = view;
+    document.body.dataset.view = view;
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${view}`));
     $$(".main-nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === view));
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -214,23 +225,30 @@
   const cursor = $("#cursor");
   let mx = 0, my = 0, cx = 0, cy = 0;
   window.addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; });
-  document.addEventListener("mouseover", (e) => cursor.classList.toggle("big", !!e.target.closest("a, button, .ph.loaded")));
+  document.addEventListener("mouseover", (e) => cursor.classList.toggle("big", !!e.target.closest("a, button, .pola")));
   (function loop() { cx += (mx - cx) * 0.18; cy += (my - cy) * 0.18; cursor.style.left = cx + "px"; cursor.style.top = cy + "px"; requestAnimationFrame(loop); })();
 
   /* ---------- Menu mobile & visionneuse ---------- */
   $("#burger").addEventListener("click", () => document.body.classList.toggle("menu-open"));
   const lb = $("#lightbox");
+  const closeLb = () => { lb.classList.toggle("open", false); const v = $("video", lb); if (v) v.pause(); };
   document.addEventListener("click", (e) => {
-    const p = e.target.closest(".ph.loaded");
-    if (p) { $("img", lb).src = p.dataset.src; lb.classList.add("open"); }
+    const p = e.target.closest(".pola");
+    if (!p) return;
+    const media = $(".lb-media", lb);
+    media.innerHTML = p.dataset.video
+      ? `<video src="${p.dataset.video}" controls autoplay playsinline></video>`
+      : `<img src="${p.dataset.img}" alt="">`;
+    lb.classList.add("open");
   });
-  lb.addEventListener("click", () => lb.classList.remove("open"));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && lb.classList.remove("open"));
+  lb.addEventListener("click", (e) => { if (!e.target.closest("video")) closeLb(); });
+  document.addEventListener("keydown", (e) => e.key === "Escape" && closeLb());
 
   /* ---------- Démarrage ---------- */
   split($(".hero-title"));
   const start = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "accueil";
   current = start;
+  document.body.dataset.view = start;
   render();
   $(`#view-${start}`).classList.add("active");
   $$(".main-nav a").forEach((a) => a.classList.toggle("active", a.dataset.view === start));
