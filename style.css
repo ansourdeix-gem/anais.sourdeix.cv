@@ -476,3 +476,69 @@ body.menu-open .lang-switch button.active { background: var(--cream); color: var
 .project .pola-wrap { align-items: center; }
 .project .pola.is-video.p { width: min(150px, 40%); }
 .project .pola.p:not(.is-video) { width: min(200px, 46%); }
+
+/* =====================  VERSION 4  ===================== */
+/* Plus de passage en noir au survol : même effet discret partout */
+.project, .project:hover { background: var(--cream); color: var(--ink); }
+.project:hover { box-shadow: 0 24px 50px -30px rgba(20, 19, 18, .35); transform: translateY(-3px); }
+.project { transition: transform .6s var(--ease-out), box-shadow .6s; border: 1px solid transparent; }
+.project:hover { border-color: rgba(123, 30, 46, .25); }
+
+/* Projets : texte + points clés à gauche, photos à droite */
+.projects { grid-template-columns: 1fr; gap: 1.4rem; margin-top: 2.4rem; }
+.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6rem 2.4rem; align-items: center; padding: 2rem; }
+.project.wide { grid-template-columns: minmax(0, 1fr); }
+.project-text { display: flex; flex-direction: column; gap: .55rem; min-width: 0; }
+.project-media { min-width: 0; }
+.project .tag { display: flex; align-items: center; gap: .6rem; }
+.project .tag b { font-family: var(--serif); font-size: 1.5rem; letter-spacing: 0; color: var(--accent); font-weight: 700; line-height: 1; }
+.project h4 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+.project p { opacity: 1; color: #3a3631; }
+.project .pola-wrap { justify-content: center; align-items: center; margin-top: 0; padding: .6rem 0; gap: 1.2rem 1rem; }
+.project .pola.p { width: min(170px, 46%); }
+.project .pola.l { width: min(290px, 94%); }
+.project .pola.p:not(.is-video) { width: min(170px, 46%); }
+.project .pola.is-video.p { width: min(150px, 42%); }
+.project .pola-wrap .pola.l + .pola.p, .project .pola-wrap .pola.p + .pola.l { flex-shrink: 1; }
+.project.wide .pola-strip { margin-top: .4rem; }
+
+/* Points clés */
+.keypoints { margin-top: 1rem; }
+.kp-label { font-size: .68rem !important; letter-spacing: .22em; text-transform: uppercase; color: var(--accent) !important; font-weight: 600; margin-bottom: .5rem; }
+.keypoints ul { list-style: none; display: grid; gap: .45rem; }
+.keypoints li { position: relative; padding-left: 1.5rem; font-size: .95rem; color: #2b2824; line-height: 1.5; }
+.keypoints li::before { content: "✦"; position: absolute; left: 0; top: .05rem; color: var(--accent); font-size: .75rem; }
+.tl-card > .keypoints { padding: 1.2rem 1.4rem; background: var(--cream); border-radius: 16px; border-left: 3px solid var(--accent); }
+.tl-card > .keypoints ul { grid-template-columns: 1fr 1fr; gap: .55rem 1.6rem; }
+
+/* Compétences mobilisées */
+.skill-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+.skill-tags span { font-size: .72rem; letter-spacing: .06em; padding: .38rem .8rem; border-radius: 999px; border: 1px solid rgba(123, 30, 46, .35); color: var(--accent); font-weight: 500; background: rgba(255, 255, 255, .6); transition: background .3s, color .3s; }
+.skill-tags span:hover { background: var(--accent); color: var(--cream); }
+
+/* Polaroids au format exact des photos : bordure fine et régulière */
+.pola { padding: 8px 8px 20px; }
+.pola.is-video { padding-bottom: 30px; }
+.pola figcaption { bottom: 8px; }
+.pola img, .pola video { width: 100%; height: auto; object-fit: cover; }
+
+/* Pourquoi moi : point n° 6 mis en avant */
+.reason.featured { background: var(--ink); color: var(--cream); border-radius: 24px; padding: 2.8rem 2.4rem; margin-top: 2.4rem; border-bottom: 0; }
+.reason.featured::before { color: var(--accent-on-dark); }
+.reason.featured h3 { font-style: italic; }
+.reason.featured p { color: rgba(244, 238, 228, .85); }
+.reason.featured:hover { padding-left: 2.4rem; }
+.why-seek-break { display: block; }
+
+@media (max-width: 960px) {
+  .project { grid-template-columns: minmax(0, 1fr); padding: 1.6rem; }
+  .tl-card > .keypoints ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .project { padding: 1.3rem; }
+  .project .pola.p { width: 44%; }
+  .project .pola.is-video.p { width: 40%; }
+  .reason.featured { padding: 2rem 1.4rem; }
+  .reason.featured:hover { padding-left: 1.4rem; }
+  .tl-card > .keypoints { padding: 1rem 1.1rem; }
+}

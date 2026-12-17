@@ -40,12 +40,13 @@
     const k = polaIndex++, r = (((k * 47) % 9) - 4) * 0.9, y = ((k * 31) % 4) * 8;
     const style = `--r:${r.toFixed(1)}deg;--y:${y}px;--k:${k % 6}`;
     const src = `images/${file}`;
+    const ar = MEDIA_RATIO[file] ? `aspect-ratio:${MEDIA_RATIO[file]}` : "";
     if (file.endsWith(".mp4")) {
       return `<figure class="pola ${orient} is-video" style="${style}" data-video="${src}">
-        <video src="${src}" muted loop playsinline preload="metadata"></video>
+        <video src="${src}" muted loop playsinline preload="metadata" style="${ar}"></video>
         <figcaption>▶ ${t("ui.video")}</figcaption></figure>`;
     }
-    return `<figure class="pola ${orient}" style="${style}" data-img="${src}"><img src="${src}" alt="" loading="lazy"></figure>`;
+    return `<figure class="pola ${orient}" style="${style}" data-img="${src}"><img src="${src}" alt="" loading="lazy" style="${ar}"></figure>`;
   }
   function polaGroup(media, strip, scatter) {
     if (!media || !media.length) return "";
@@ -60,6 +61,15 @@
     if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
   }), { threshold: 0.3 });
 
+  /* Points clés (liste) et compétences (étiquettes) */
+  function keyPoints(points, label) {
+    if (!points) return "";
+    return `<div class="keypoints"><p class="kp-label">${t(label)}</p><ul>${pick(points).map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
+  }
+  function skillTags(skills) {
+    if (!skills) return "";
+    return `<div class="skill-tags">${pick(skills).map((x) => `<span>${x}</span>`).join("")}</div>`;
+  }
   /* ---------- Construction du contenu dans la langue choisie ---------- */
   function render() {
     document.documentElement.lang = lang;
@@ -91,14 +101,16 @@
       tl.innerHTML = SECTIONS[tl.dataset.section].map((item) => {
         const title = pick(item.title);
         const logos = item.logos ? `<div class="tl-logos">${item.logos.map((l) => `<img src="images/${l.src}" alt="" class="${l.dark ? "dark" : ""}" style="height:${l.h}px">`).join("")}</div>` : "";
-        const projects = item.projects ? `<div class="projects">${item.projects.map((p) => {
+        const projects = item.projects ? `<div class="projects">${item.projects.map((p, i) => {
           const [h, d] = pick(p);
-          return `<div class="project ${p.wide ? "wide" : ""}"><span class="tag">✦ ${t("ui.project")}</span><h4>${h}</h4><p>${d}</p>${polaGroup(p.media, p.strip)}</div>`;
+          return `<div class="project ${p.strip ? "wide" : ""}">
+            <div class="project-text"><span class="tag"><b>${String(i + 1).padStart(2, "0")}</b> ${t("ui.project")}</span><h4>${h}</h4><p>${d}</p>${keyPoints(p.points, "ui.keypoints")}${skillTags(p.skills)}</div>
+            <div class="project-media">${polaGroup(p.media, p.strip)}</div></div>`;
         }).join("")}</div>` : "";
         return `<article class="tl-item reveal ${item.highlight ? "highlight" : ""}">
           <span class="tl-dot"></span>
           <div class="tl-date">${pick(item.date)}</div>
-          <div class="tl-card"><div class="tl-head"><p class="tl-org">${item.org}</p>${logos}</div><h3>${title}</h3><p>${pick(item.text)}</p>${polaGroup(item.media, false, item.scatter)}${projects}</div>
+          <div class="tl-card"><div class="tl-head"><p class="tl-org">${item.org}</p>${logos}</div><h3>${title}</h3><p>${pick(item.text)}</p>${keyPoints(item.points, "ui.missions")}${skillTags(item.skills)}${polaGroup(item.media, false, item.scatter)}${projects}</div>
         </article>`;
       }).join("");
     });
@@ -108,7 +120,8 @@
     $("#skills").innerHTML = pick(SKILLS).map(([h, list]) => `<div><h3>${h}</h3><ul>${list.map((s) => `<li>${s}</li>`).join("")}</ul></div>`).join("");
 
     $("#stats").innerHTML = STATS.map((s, i) => `<div class="stat reveal" style="--d:${i * 0.1}s"><div class="n" data-to="${s.value}" data-suffix="${s.suffix}">0</div><p>${pick(s)}</p></div>`).join("");
-    $("#reasons").innerHTML = pick(REASONS).map(([h, p]) => `<div class="reason reveal"><h3>${h}</h3><p>${p}</p></div>`).join("");
+    const rs = pick(REASONS);
+    $("#reasons").innerHTML = rs.map(([h, p], i) => `<div class="reason reveal ${i === rs.length - 1 ? "featured" : ""}"><h3>${h}</h3><p>${p}</p></div>`).join("");
 
     updateNext();
     observe();
